@@ -61,8 +61,9 @@
 
 	async function addEvents() {
 		const items = document.getElementsByClassName('lnk');
-		Array.from(items).forEach((item, index) => {
-			//console.log(index + ": " + item.innerText);
+		// Array.from(items).forEach((item, index) => {	// same as line below
+		Array.from(items).forEach( function(item, index) {
+			// console.log(index + ": " + item.innerText);
 			item.addEventListener("click", function(e) {
 				if (tocitem == null || (this != tocitem)) {
 					loadPdf(this.getAttribute("data"));
@@ -75,8 +76,8 @@
 						tocitem.classList.remove('act');
 						tocitem.classList.add('lnk');
 					}
+					tocitem = item;
 				}
-				tocitem = item;
 			})
 		});
 	}
