@@ -64,14 +64,17 @@
 		Array.from(items).forEach((item, index) => {
 			//console.log(index + ": " + item.innerText);
 			item.addEventListener("click", function(e) {
-				if (tocitem == null || (this.getAttribute("data") != tocitem.getAttribute("data"))) {
+				if (tocitem == null || (this != tocitem)) {
 					loadPdf(this.getAttribute("data"));
 				}
-				this.classList.remove('lnk');
-				this.classList.add('act');
-				if (tocitem) {
-					tocitem.classList.remove('act');
-					tocitem.classList.add('lnk');
+				
+				if (this != tocitem) {
+					this.classList.remove('lnk');
+					this.classList.add('act');				
+					if (tocitem) {
+						tocitem.classList.remove('act');
+						tocitem.classList.add('lnk');
+					}
 				}
 				tocitem = item;
 			})
